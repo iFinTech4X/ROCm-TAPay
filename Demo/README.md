@@ -2,7 +2,13 @@
 
 Enter a shopping request, revise it while the team is working, and inspect how the payment decision changes. The browser shows the event log on the left and the request and process inspector on the right. Select an event to see the agents, tools and modules involved in that step. Payments run in a local shop simulator.
 
-[Watch the demo (MP4, 5 min 18 s)](./demo.mp4)
+[Watch installation and demo (MP4, 2 min 56 s, Chinese captions, no narration)](./demo.mp4)
+
+The opening is a real fresh GitHub installation on AMD AUP with Qwen3-8B.
+The transition explicitly introduces the supplied original TAPay run recorded
+in a different model environment. It is a walkthrough, not an AMD inference
+benchmark. Intermediate package-download waiting is omitted; live Demo waiting
+uses 6x, interactions use 1.5x, and the final event explanations stay at 1x.
 
 | Module | What to inspect |
 | --- | --- |
@@ -77,6 +83,13 @@ The workbench opens at [localhost:8769](http://127.0.0.1:8769/). To use another 
 
 Use VSCode Server GPU with Radeon 8060S. Open a terminal in this Demo directory.
 
+**Current validation limit:** installation and live model/tool calls have been
+observed on the AUP image. Qwen3-8B can still misinterpret an underspecified
+request: in one test, it treated "可以直接下单" as a payment method, leading to
+an alignment rejection and repeated review. A simulated receipt alone does not
+establish a successful final decision. The supplied original Demo video must
+not be taken as proof that every Qwen3-8B scenario passes.
+
 For the **model-only clean installation**, begin timing and screen recording in an
 empty project directory before fetching the source. Keep only the GGUF model
 outside that directory on the stock AUP GPU image. After fetching the source,
@@ -86,7 +99,17 @@ and installs the dependencies using isolated directories, then cold-loads the
 model and starts the web service. Record the timestamps of project fetch,
 page readiness and the first final business decision separately.
 
-For the tested binary bundle, keep `llama-gfx1151.tar.gz` next to the `Demo` directory.
+The repository includes the pinned HIP engine at `aup/llama-gfx1151.tar.gz`;
+you do not need to copy an installation archive into Jupyter before recording.
+Start in an empty project directory and run:
+
+```bash
+git clone --depth 1 https://github.com/iFinTech4X/ROCm-AgentShop.git
+cd ROCm-AgentShop/Demo
+export TAPAY_MODEL_FILE="/path/to/Qwen3-8B-Q4_K_M.gguf"
+bash install-aup.sh
+```
+
 Set `TAPAY_MODEL_FILE` to your already-downloaded Qwen3-8B Q4_K_M file, then run
 `bash install-aup.sh` inside `Demo`. The installer verifies the engine SHA256, preserves
 the ROCm library search path, installs Python dependencies, and launches the workbench.
