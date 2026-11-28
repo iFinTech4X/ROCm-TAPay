@@ -1,5 +1,13 @@
 # Third party notices
 
+The payment workbench under `Demo/` adapts `MAS-Fintech/TAPay`, revision
+`54d2fd1cfa506e4050d16e3e7af479e2dfd508db`, for the AUP port proxy,
+ROCm/HIP inference and local Qwen tool calling. `Demo/aup/` includes the
+gfx1151 llama.cpp server libraries and its matching UI resources from
+llama.cpp revision `2cbca389f515df455412dafa07e2b1359cc72a6d`.
+Distribution notices for the engine are in [Demo/aup/licenses](Demo/aup/licenses).
+Model weights are obtained separately.
+
 ## TalkHier
 
 - Project: https://github.com/sony/talkhier

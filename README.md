@@ -1,5 +1,20 @@
 # ROCm AgentShop
 
+## 在 AMD AUP 上启动 TAPay 支付工作台
+
+新版工作台位于 `Demo/`，移植自 MAS-Fintech/TAPay。选择 AUP 的 **VSCode Server GPU**，在终端进入空目录。以下命令从公开仓库取得应用及适配 Radeon 8060S（gfx1151）的 HIP 引擎。将模型路径换为自己预先下载的 Qwen3-8B Q4_K_M 文件。
+
+```bash
+git clone --depth 1 https://github.com/iFinTech4X/ROCm-AgentShop.git
+cd ROCm-AgentShop/Demo
+export TAPAY_MODEL_FILE="/path/to/Qwen3-8B-Q4_K_M.gguf"
+bash install-aup.sh
+```
+
+终端打印 `proxy/8769/` 后，在已登录 AUP 的浏览器打开对应地址。安装器校验随仓库分发的引擎，并将 Python 及依赖安装到项目目录。AUP 基础镜像需要提供 Git、uv 及 ROCm。使用 `bash install-aup.sh --from-source` 可在全新副本中自行编译相同版本的引擎。支付委托均在沙盒中执行，实际模型调用和交易判断记录在会话事件中。[新版工作台说明](Demo/README.md)
+
+## 早期课程版
+
 **基于 TAPay 的中文购物智能体教学 Demo，在 AMD ROCm 环境部署 Qwen3 本地推理。**
 
 ROCm-AgentShop connects natural-language shopping requests to a verifiable sandbox workflow. It uses a local language model for interpretation, planning and review, and deterministic application code for state, authorization checks and order transactions.
