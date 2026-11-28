@@ -2,13 +2,13 @@
 
 Enter a shopping request, revise it while the team is working, and inspect how the payment decision changes. The browser shows the event log on the left and the request and process inspector on the right. Select an event to see the agents, tools and modules involved in that step. Payments run in a local shop simulator.
 
-[Watch installation and demo (MP4, 2 min 56 s, Chinese captions, no narration)](./demo.mp4)
+[Watch installation and demo (MP4, 2 min 36 s, Chinese captions, no narration)](./demo.mp4)
 
 The opening is a real fresh GitHub installation on AMD AUP with Qwen3-8B.
 The transition explicitly introduces the supplied original TAPay run recorded
 in a different model environment. It is a walkthrough, not an AMD inference
 benchmark. Intermediate package-download waiting is omitted; live Demo waiting
-uses 6x, interactions use 1.5x, and the final event explanations stay at 1x.
+uses 6x, interactions use 1.5x, and final event explanations also use 1.5x.
 
 | Module | What to inspect |
 | --- | --- |
