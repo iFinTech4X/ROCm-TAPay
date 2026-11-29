@@ -1,0 +1,35 @@
+{
+  "note": "本地已有真实会话的事件回看，不是本次新发起模型任务或AMD性能测试。",
+  "screenshots": [
+    {
+      "file": "workbench-overview.png",
+      "source_file": "codex-clipboard-8e0dbeb6-ba05-4718-919e-73a3a3c68a69.png",
+      "source": "用户于2026-11-30提供的本地全屏真实会话回看截图",
+      "description": "用户提供的本地全屏会话总览截图",
+      "width": 2560,
+      "height": 1408,
+      "sha256": "405b9b46cf531ceeae298b359c2686b59c12a1f3ace98e9dca374d6d0896f4a6",
+      "processing": "原图复制，未裁切、未缩放、未重绘"
+    },
+    {
+      "file": "agent-call-graph.png",
+      "source_file": "codex-clipboard-0dfc1103-d6f7-4a7b-a71d-220045563241.png",
+      "source": "用户于2026-11-30提供的本地全屏真实会话回看截图",
+      "description": "选中事件147后，环境事件、DBDA与SIRA及其关联边高亮",
+      "width": 2560,
+      "height": 1408,
+      "sha256": "090cee3ce9e3fd2e2626c27170942db771ef0ef06a71354f03b45f88d3288935",
+      "processing": "原图复制，未裁切、未缩放、未重绘"
+    },
+    {
+      "file": "intent-revision.png",
+      "source_file": "codex-clipboard-49009a2d-5328-4755-adb3-9ec53e08b7dd.png",
+      "source": "用户于2026-11-30提供的本地全屏真实会话回看截图",
+      "description": "SIRA筛选记录显示品牌和型号修改、数量和预算条件",
+      "width": 2560,
+      "height": 1408,
+      "sha256": "2a0d6a8f3d1b7e230aeb0d4da0e234e917dbfcb3744f4975977311ef29c838f2",
+      "processing": "原图复制，未裁切、未缩放、未重绘"
+    }
+  ]
+}

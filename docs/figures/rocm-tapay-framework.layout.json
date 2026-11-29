@@ -1,0 +1,777 @@
+{
+  "width": 1440,
+  "height": 960,
+  "title": "ROCm-TAPay支付工作台",
+  "items": [
+    {
+      "type": "text",
+      "x": 720,
+      "y": 24,
+      "text": "ROCm-TAPay支付工作台",
+      "size": 46,
+      "bold": true,
+      "color": "#203549",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "rect",
+      "x": 40,
+      "y": 108,
+      "w": 940,
+      "h": 820,
+      "fill": "#ffffff",
+      "stroke": "#c3cdd5",
+      "sw": 2
+    },
+    {
+      "type": "rect",
+      "x": 60,
+      "y": 130,
+      "w": 900,
+      "h": 100,
+      "fill": "#f1f5f8",
+      "stroke": "#9eb2c2",
+      "sw": 2
+    },
+    {
+      "type": "text",
+      "x": 510,
+      "y": 141,
+      "text": "浏览器交互",
+      "size": 32,
+      "bold": true,
+      "color": "#203549",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "text",
+      "x": 510,
+      "y": 185,
+      "text": "购买委托、需求修改与事件查看",
+      "size": 27,
+      "bold": false,
+      "color": "#4c6376",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "rect",
+      "x": 60,
+      "y": 266,
+      "w": 900,
+      "h": 100,
+      "fill": "#f1f5f8",
+      "stroke": "#9eb2c2",
+      "sw": 2
+    },
+    {
+      "type": "text",
+      "x": 510,
+      "y": 277,
+      "text": "Python会话服务",
+      "size": 32,
+      "bold": true,
+      "color": "#203549",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "text",
+      "x": 510,
+      "y": 321,
+      "text": "输入接口、状态读取与会话工作进程",
+      "size": 27,
+      "bold": false,
+      "color": "#4c6376",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "rect",
+      "x": 60,
+      "y": 402,
+      "w": 900,
+      "h": 100,
+      "fill": "#f1f5f8",
+      "stroke": "#9eb2c2",
+      "sw": 2
+    },
+    {
+      "type": "text",
+      "x": 510,
+      "y": 413,
+      "text": "LangGraph协作团队",
+      "size": 32,
+      "bold": true,
+      "color": "#203549",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "text",
+      "x": 510,
+      "y": 457,
+      "text": "生成、评议、修订与监督",
+      "size": 27,
+      "bold": false,
+      "color": "#4c6376",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "line",
+      "points": [
+        [
+          510,
+          230
+        ],
+        [
+          510,
+          266
+        ]
+      ],
+      "color": "#657d91",
+      "sw": 2,
+      "arrow": true
+    },
+    {
+      "type": "line",
+      "points": [
+        [
+          510,
+          366
+        ],
+        [
+          510,
+          402
+        ]
+      ],
+      "color": "#657d91",
+      "sw": 2,
+      "arrow": true
+    },
+    {
+      "type": "rect",
+      "x": 60,
+      "y": 568,
+      "w": 280,
+      "h": 180,
+      "fill": "#edf4fa",
+      "stroke": "#366383",
+      "sw": 2
+    },
+    {
+      "type": "text",
+      "x": 200,
+      "y": 580,
+      "text": "结构化意图表达",
+      "size": 28,
+      "bold": true,
+      "color": "#366383",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "text",
+      "x": 200,
+      "y": 620,
+      "text": "SIRA",
+      "size": 26,
+      "bold": true,
+      "color": "#366383",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "text",
+      "x": 200,
+      "y": 663,
+      "text": "要求含义、强度与来源",
+      "size": 24,
+      "bold": false,
+      "color": "#203549",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "text",
+      "x": 200,
+      "y": 697,
+      "text": "当前意图与版本更新",
+      "size": 24,
+      "bold": false,
+      "color": "#203549",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "line",
+      "points": [
+        [
+          200,
+          502
+        ],
+        [
+          200,
+          568
+        ]
+      ],
+      "color": "#657d91",
+      "sw": 2,
+      "arrow": true
+    },
+    {
+      "type": "rect",
+      "x": 370,
+      "y": 568,
+      "w": 280,
+      "h": 180,
+      "fill": "#edf6f2",
+      "stroke": "#37776b",
+      "sw": 2
+    },
+    {
+      "type": "text",
+      "x": 510,
+      "y": 580,
+      "text": "交易意图对齐",
+      "size": 28,
+      "bold": true,
+      "color": "#37776b",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "text",
+      "x": 510,
+      "y": 620,
+      "text": "TIAA",
+      "size": 26,
+      "bold": true,
+      "color": "#37776b",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "text",
+      "x": 510,
+      "y": 663,
+      "text": "规则与独立语义检查",
+      "size": 24,
+      "bold": false,
+      "color": "#203549",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "text",
+      "x": 510,
+      "y": 697,
+      "text": "差异反馈与候选修订",
+      "size": 24,
+      "bold": false,
+      "color": "#203549",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "line",
+      "points": [
+        [
+          510,
+          502
+        ],
+        [
+          510,
+          568
+        ]
+      ],
+      "color": "#657d91",
+      "sw": 2,
+      "arrow": true
+    },
+    {
+      "type": "rect",
+      "x": 680,
+      "y": 568,
+      "w": 280,
+      "h": 180,
+      "fill": "#faf3e8",
+      "stroke": "#957344",
+      "sw": 2
+    },
+    {
+      "type": "text",
+      "x": 820,
+      "y": 580,
+      "text": "动态边界决策",
+      "size": 28,
+      "bold": true,
+      "color": "#957344",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "text",
+      "x": 820,
+      "y": 620,
+      "text": "DBDA",
+      "size": 26,
+      "bold": true,
+      "color": "#957344",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "text",
+      "x": 820,
+      "y": 663,
+      "text": "迟滞与最小保持",
+      "size": 24,
+      "bold": false,
+      "color": "#203549",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "text",
+      "x": 820,
+      "y": 697,
+      "text": "提交时执行资格核验",
+      "size": 24,
+      "bold": false,
+      "color": "#203549",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "line",
+      "points": [
+        [
+          820,
+          502
+        ],
+        [
+          820,
+          568
+        ]
+      ],
+      "color": "#657d91",
+      "sw": 2,
+      "arrow": true
+    },
+    {
+      "type": "rect",
+      "x": 60,
+      "y": 798,
+      "w": 435,
+      "h": 106,
+      "fill": "#f7f9fa",
+      "stroke": "#9eb2c2",
+      "sw": 2
+    },
+    {
+      "type": "text",
+      "x": 277.5,
+      "y": 810,
+      "text": "支付环境与交易工具",
+      "size": 28,
+      "bold": true,
+      "color": "#203549",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "text",
+      "x": 277.5,
+      "y": 860,
+      "text": "商品、授权、报价与模拟回执",
+      "size": 24,
+      "bold": false,
+      "color": "#203549",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "rect",
+      "x": 525,
+      "y": 798,
+      "w": 435,
+      "h": 106,
+      "fill": "#f7f9fa",
+      "stroke": "#9eb2c2",
+      "sw": 2
+    },
+    {
+      "type": "text",
+      "x": 742.5,
+      "y": 810,
+      "text": "会话记录与回放",
+      "size": 28,
+      "bold": true,
+      "color": "#203549",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "text",
+      "x": 742.5,
+      "y": 860,
+      "text": "意图、候选、回执与事件日志",
+      "size": 24,
+      "bold": false,
+      "color": "#203549",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "line",
+      "points": [
+        [
+          340,
+          658
+        ],
+        [
+          370,
+          658
+        ]
+      ],
+      "color": "#657d91",
+      "sw": 2,
+      "arrow": true
+    },
+    {
+      "type": "line",
+      "points": [
+        [
+          650,
+          658
+        ],
+        [
+          680,
+          658
+        ]
+      ],
+      "color": "#657d91",
+      "sw": 2,
+      "arrow": true
+    },
+    {
+      "type": "line",
+      "points": [
+        [
+          200,
+          748
+        ],
+        [
+          200,
+          772
+        ]
+      ],
+      "color": "#657d91",
+      "sw": 2,
+      "arrow": false
+    },
+    {
+      "type": "line",
+      "points": [
+        [
+          510,
+          748
+        ],
+        [
+          510,
+          772
+        ]
+      ],
+      "color": "#657d91",
+      "sw": 2,
+      "arrow": false
+    },
+    {
+      "type": "line",
+      "points": [
+        [
+          820,
+          748
+        ],
+        [
+          820,
+          772
+        ]
+      ],
+      "color": "#657d91",
+      "sw": 2,
+      "arrow": false
+    },
+    {
+      "type": "line",
+      "points": [
+        [
+          200,
+          772
+        ],
+        [
+          820,
+          772
+        ]
+      ],
+      "color": "#657d91",
+      "sw": 2,
+      "arrow": false
+    },
+    {
+      "type": "line",
+      "points": [
+        [
+          277.5,
+          772
+        ],
+        [
+          277.5,
+          798
+        ]
+      ],
+      "color": "#657d91",
+      "sw": 2,
+      "arrow": true
+    },
+    {
+      "type": "line",
+      "points": [
+        [
+          742.5,
+          772
+        ],
+        [
+          742.5,
+          798
+        ]
+      ],
+      "color": "#657d91",
+      "sw": 2,
+      "arrow": true
+    },
+    {
+      "type": "rect",
+      "x": 1100,
+      "y": 108,
+      "w": 300,
+      "h": 820,
+      "fill": "#f3f8f6",
+      "stroke": "#9fbeb4",
+      "sw": 2
+    },
+    {
+      "type": "rect",
+      "x": 1100,
+      "y": 108,
+      "w": 300,
+      "h": 82,
+      "fill": "#e8f2ed",
+      "stroke": "#9fbeb4",
+      "sw": 2
+    },
+    {
+      "type": "text",
+      "x": 1250,
+      "y": 133,
+      "text": "本地模型服务",
+      "size": 32,
+      "bold": true,
+      "color": "#37695e",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "rect",
+      "x": 1120,
+      "y": 234,
+      "w": 260,
+      "h": 172,
+      "fill": "#ffffff",
+      "stroke": "#9eb8ae",
+      "sw": 1.6
+    },
+    {
+      "type": "text",
+      "x": 1250,
+      "y": 247,
+      "text": "推理模型",
+      "size": 26,
+      "bold": true,
+      "color": "#37695e",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "text",
+      "x": 1250,
+      "y": 296,
+      "text": "Qwen3-8B",
+      "size": 31,
+      "bold": false,
+      "color": "#203549",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "text",
+      "x": 1250,
+      "y": 346,
+      "text": "Q4_K_M",
+      "size": 25,
+      "bold": false,
+      "color": "#203549",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "rect",
+      "x": 1120,
+      "y": 468,
+      "w": 260,
+      "h": 172,
+      "fill": "#ffffff",
+      "stroke": "#9eb8ae",
+      "sw": 1.6
+    },
+    {
+      "type": "text",
+      "x": 1250,
+      "y": 481,
+      "text": "推理引擎",
+      "size": 26,
+      "bold": true,
+      "color": "#37695e",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "text",
+      "x": 1250,
+      "y": 530,
+      "text": "llama.cpp",
+      "size": 31,
+      "bold": false,
+      "color": "#203549",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "text",
+      "x": 1250,
+      "y": 580,
+      "text": "OpenAI兼容接口",
+      "size": 25,
+      "bold": false,
+      "color": "#203549",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "rect",
+      "x": 1120,
+      "y": 702,
+      "w": 260,
+      "h": 172,
+      "fill": "#ffffff",
+      "stroke": "#9eb8ae",
+      "sw": 1.6
+    },
+    {
+      "type": "text",
+      "x": 1250,
+      "y": 715,
+      "text": "计算后端",
+      "size": 26,
+      "bold": true,
+      "color": "#37695e",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "text",
+      "x": 1250,
+      "y": 764,
+      "text": "ROCm HIP",
+      "size": 31,
+      "bold": false,
+      "color": "#203549",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "text",
+      "x": 1250,
+      "y": 814,
+      "text": "Radeon 8060S",
+      "size": 25,
+      "bold": false,
+      "color": "#203549",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "line",
+      "points": [
+        [
+          1250,
+          406
+        ],
+        [
+          1250,
+          468
+        ]
+      ],
+      "color": "#568478",
+      "sw": 2,
+      "arrow": true
+    },
+    {
+      "type": "line",
+      "points": [
+        [
+          1250,
+          640
+        ],
+        [
+          1250,
+          702
+        ]
+      ],
+      "color": "#568478",
+      "sw": 2,
+      "arrow": true
+    },
+    {
+      "type": "line",
+      "points": [
+        [
+          960,
+          452
+        ],
+        [
+          1100,
+          452
+        ]
+      ],
+      "color": "#657d91",
+      "sw": 2,
+      "arrow": true
+    },
+    {
+      "type": "text",
+      "x": 1040,
+      "y": 410,
+      "text": "模型调用",
+      "size": 22,
+      "bold": false,
+      "color": "#203549",
+      "align": "center",
+      "width": 100
+    }
+  ]
+}

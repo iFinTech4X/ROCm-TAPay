@@ -1,8 +1,32 @@
 # ROCm-TAPay
 
-## 在 AMD AUP 上启动 TAPay 支付工作台
+ROCm-TAPay是部署在AMD AUP Learning Cloud的支付工作台。用户用自然语言提出购买委托，可以在任务中修改需求，并查看候选修订、交易模拟和最终决策。项目以TAPay的结构化意图表达、交易意图对齐和动态边界决策为核心，使用本地Qwen3-8B完成推理。
 
-新版工作台位于 `Demo/`，移植自 MAS-Fintech/TAPay。选择 AUP 的 **VSCode Server GPU**，在终端进入空目录。以下命令从公开仓库取得应用及适配 Radeon 8060S（gfx1151）的 HIP 引擎。将模型路径换为自己预先下载的 Qwen3-8B Q4_K_M 文件。
+本项目使用自建沙盒模拟支付，不连接真实支付渠道、不扣款。
+
+主要工作台位于 `Demo/`。安装入口、模型配置、示例会话和交互页面均在该目录中。
+
+[安装与演示视频](Demo/demo.mp4) · [AMD部署说明](docs/amd-deployment.md) · [评测记录](docs/validation.md) · [模块实现](docs/implementation.md)
+
+## 项目介绍
+
+ROCm-TAPay研究自然语言委托怎样进入正确的交易执行。用户的一次请求可以同时包含商品、数量、预算、付款方式、时间与授权。用户在任务进行中修改某一项要求后，系统需要保留其他仍然有效的条件，并让后续候选采用更新后的需求。候选通过交易模拟后，系统还要在最终决定前检查当前授权、报价和回执。
+
+结构化意图表达智能体（SIRA）保存需求内容、来源、强度和版本。交易意图对齐智能体（TIAA）结合规则和独立语义检查，定位候选与当前要求的差异，并支持修订。动态边界决策智能体（DBDA）处理风险变化，使用迟滞与最小保持机制管理暂停和恢复，再核对提交时的执行条件。
+
+浏览器页面使用HTML、CSS和JavaScript。Python会话服务接收用户输入、提供状态接口，并为活动会话启动工作进程。LangGraph组织生成、评议、修订与监督，Qwen3-8B通过llama.cpp提供本地推理。支付工具负责商品查询与交易模拟，环境账本维护授权、报价、余额和回执。事件记录把这些处理过程显示在同一页面中。
+
+工作台的咖啡机环境包括两种商品。CascadeTek CM-1售价44.50美元，Brevo CM-9标价139美元并提供20美元优惠，两种商品均免运费。购买参数包括SKU、数量和支付方式。用户可以查看意图版本、候选参数、规则检查、模拟回执与最终决策，并从共同检查点比较授权撤销和风险变化分支。
+
+![ROCm-TAPay支付工作台系统结构](docs/figures/rocm-tapay-framework.svg)
+
+[框架图PPT](docs/figures/rocm-tapay-figures.pptx)提供可编辑的文字、模块和连线。图形同时提供SVG与EMF格式，便于在说明文档和演示材料中使用。
+
+## 部署安装指南
+
+### AMD云端环境
+
+课程部署使用AMD AUP Learning Cloud中的VSCode Server GPU环境，显卡为Radeon 8060S，GPU目标为gfx1151。模型为Qwen3-8B Q4_K_M，Python版本为3.11。先准备模型文件，再从空项目目录取得代码并运行安装脚本。
 
 ```bash
 git clone --depth 1 https://github.com/iFinTech4X/ROCm-TAPay.git
@@ -11,123 +35,151 @@ export TAPAY_MODEL_FILE="/path/to/Qwen3-8B-Q4_K_M.gguf"
 bash install-aup.sh
 ```
 
-终端打印 `proxy/8769/` 后，在已登录 AUP 的浏览器打开对应地址。安装器校验随仓库分发的引擎，并将 Python 及依赖安装到项目目录。AUP 基础镜像需要提供 Git、uv 及 ROCm。使用 `bash install-aup.sh --from-source` 可在全新副本中自行编译相同版本的引擎。支付委托均在沙盒中执行，实际模型调用和交易判断记录在会话事件中。[新版工作台说明](Demo/README.md)
-
-[安装与演示视频（2分36秒，无配音、中文字幕）](Demo/demo.mp4)：前段为本课程仓库从 GitHub 克隆到 AUP 网页端口的实录；后段为原 TAPay Demo 的真实运行录像。两段采用的模型环境不同，视频已标注切换，不能据此进行 AMD 推理性能计时。
-
-## 早期课程版
-
-**基于 TAPay 的中文购物智能体教学 Demo，在 AMD ROCm 环境部署 Qwen3 本地推理。**
-
-ROCm-TAPay connects natural-language shopping requests to a verifiable sandbox workflow. It uses a local language model for interpretation, planning and review, and deterministic application code for state, authorization checks and order transactions.
-
-本项目来自 TAPay 的课程工程实践。用户说明需求后，系统查询商品、展示候选，核对当前意图和授权，并在自建商城生成沙盒订单。右侧协作图展示实际角色分派、嵌套调用和返回记录；没有运行的节点不会凭空出现。
-
-## 可以演示什么
-
-- 商品类别与模糊预算先进入查询和推荐；明确硬预算用于执行检查。
-- 用户确认具体方案后记录商品选择及本轮授权。
-- 修改颜色、数量或预算时保留其他仍有效的要求。
-- 价格、库存、授权变化后重新查询和核验，提交层再检查当前状态。
-- 一种商品每单 1–10 件、连续购物任务、取消、重复请求去重、SSE 重连。
-- 对话、候选、订单和实际角色调用图。
-
-商城包含 20 款虚构商品，以人民币计价；无真实支付、银行卡或外部商户连接。每个会话拥有独立的沙盒库存和钱包。
-
-## 结构与职责
-
-```mermaid
-flowchart TD
-    U[用户页面 React] --> A[会话服务 FastAPI]
-    A --> I[需求理解与意图管理]
-    I --> C[任务协调]
-    C --> P[购物规划]
-    C --> E[评审协调]
-    E --> E1[需求一致性评审]
-    E --> E2[环境可行性评审]
-    E --> E3[交易结果评审]
-    E --> R[方案修订]
-    R --> C
-    P --> T[商品与报价工具]
-    T --> D[环境变化与动态调整]
-    D --> C
-    E3 --> V[方案核验与授权执行]
-    V --> S[SQLite 订单事务]
-    A -.真实事件 SSE.-> U
-    C -.模型调用.-> L[共享 llama.cpp 模型服务]
-```
-
-这是职责示意，运行顺序以实际事件为准；图包含修订返回，不表示严格 DAG 或所有角色并行运行。原 AgentTeam / TalkHier 层级流程由 LangGraph 执行，多个角色共享同一模型服务，并非分别训练多个模型。
-
-## 快速运行
-
-需要 Python 3.11/3.12、Node.js 22.6 及以上，以及支持工具调用的模型服务。Node 版本要求用于直接运行 TypeScript 图模型测试。
+将模型路径改为当前环境中的实际GGUF文件。安装脚本校验仓库内的HIP引擎，建立项目Python环境并安装依赖，随后启动模型和网页服务。仓库随附的引擎面向课程AUP环境中的gfx1151与libhipblas.so.3。需要从源码构建时，在同一目录使用以下入口。
 
 ```bash
-git clone https://github.com/iFinTech4X/ROCm-TAPay.git
-cd ROCm-TAPay
-python -m venv .venv
+bash install-aup.sh --from-source
+```
+
+llama.cpp使用提交 `2cbca389f515df455412dafa07e2b1359cc72a6d`。服务采用HIP后端，配置上下文65536和两个模型槽，启用Jinja工具调用模板并关闭thinking。模型接口为 `http://127.0.0.1:8081/v1`，网页端口为8769。AUP浏览器使用安装脚本打印的 `proxy/8769/` 路径，保留末尾斜杠。
+
+### 启动检查与实例重启
+
+安装依赖需要访问软件源；预下载模型不代表整个安装过程可以离线执行。默认预编译路径需要Git、uv、curl、tar、sha256sum及可用的ROCm运行环境；源码构建另需CMake、构建工具和ROCm编译器。
+
+在另一个终端检查模型和网页服务：
+
+```bash
+curl -fsS http://127.0.0.1:8081/health
+curl -fsS http://127.0.0.1:8769/api/shop
+```
+
+模型健康检查和商品JSON正常返回后，通过AUP代理打开页面。先用 `?trace=coffee-order` 检查回放，再在新会话中提交购买委托。回放成功只说明记录可以展示；实时任务还需检查实际工具记录、沙盒回执和最终决定。
+
+实例重启或新开终端后，进入已安装的 `Demo/` 目录，重新设置模型路径并运行 `bash install-aup.sh`。默认安装路径可复用项目环境和引擎；`--from-source` 要求全新目录。直接调用 `start-aup.sh` 时，还需按[部署说明](docs/amd-deployment.md#使用已有环境)恢复引擎路径及动态库路径。
+
+启动错误先查看当前终端及 `Demo/logs/llama.log`。缺少模型时核对 `TAPAY_MODEL_FILE`；缺少HIP动态库时核对运行环境和 `LD_LIBRARY_PATH`；端口占用时先确认已有服务归属；代理打不开时确认实例仍运行、服务就绪且地址以 `/proxy/8769/` 结尾。
+
+### Python依赖与模型配置
+
+主要依赖包括LangChain 0.3.18、LangChain Core 0.3.35、LangChain OpenAI 0.2.2、LangGraph 0.2.71和Pydantic 2.10.6。完整依赖见仓库 `Demo/requirements.txt`，课程配置见 `Demo/config/llm.aup.ini`。当前模型配置温度为0、请求超时180秒、重试两次，并启用本地推理接口适配。
+
+已有推理引擎与模型时，可以在Demo目录建立环境并直接运行启动脚本。
+
+```bash
+uv venv --python 3.11 .venv
+uv pip install --python .venv/bin/python -r requirements.txt
+export TAPAY_MODEL_FILE="/path/to/Qwen3-8B-Q4_K_M.gguf"
+bash start-aup.sh
+```
+
+自定义推理引擎位置时设置 `TAPAY_LLAMA_SERVER`。脚本能够复用已经运行的兼容模型服务。安装完成后，先确认网页可以打开，再输入一条购买委托，依次查看意图解析、商品查询、模拟与最终决定。
+
+### 本地查看记录
+
+在普通电脑上查看已有会话时，使用Python 3.11建立环境，安装Demo依赖并启动网页服务。记录回放直接读取仓库示例。
+
+```bash
+cd Demo
+python3.11 -m venv .venv
 source .venv/bin/activate
-python -m pip install -e '.[test]'
-cp .env.example .env
-cd frontend
-npm ci
-npm run build
-cd ..
-python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+python -m pip install -r requirements.txt
+python web_server.py --config config/llm.example.ini
 ```
 
-Windows 使用 `.venv\Scripts\activate` 和 `Copy-Item .env.example .env`。平台 Python 若缺少 `ensurepip`，可以使用 `uv venv .venv` 与 `uv pip install --python .venv/bin/python -e '.[test]'`。
+浏览器打开 `http://127.0.0.1:8769/?trace=coffee-order`。页面提供161个已记录事件，可以逐项查看角色、工具和模块，也可以返回总览观察整个任务过程。Windows环境使用 `.venv\Scripts\Activate.ps1` 激活虚拟环境。
 
-浏览器打开 `http://127.0.0.1:8000`。默认模型地址是 `http://127.0.0.1:8081/v1`；未启动模型时页面会显示未就绪，不会用预设回答冒充模型。
+## 运行与使用说明
 
-AMD GPU 构建、模型准备与平台访问见 [AMD 部署说明](docs/amd-deployment.md)。模型权重从官方来源单独获取，不随仓库分发。`requirements-lock.txt` 保存课程运行依赖快照，跨平台安装优先使用 `pyproject.toml` 中的直接依赖范围。
+### 真实运行画面
 
-## 五分钟演示
+以下为本地Demo中真实会话记录的全屏回看截图，保留完整工作台。[截图来源](docs/screenshots/sources.json)
 
-1. 输入“帮我买个耳机，价格230左右”，检查是否出现真实商品候选。
-2. 选定某个候选，发送页面填入的确认文本，观察意图和授权更新。
-3. 新任务输入“买一副白色听山 Air，含运费不超过320元，符合就下单”。
-4. 在生成报价后、提交前，使用演示控制把 A01 价格改成 349 元，或把库存改为 0。
-5. 查看实际重新核验、最终结果及订单记录。已完成订单不会被伪装成中途变化。
+**工作台全景。** 左侧展示按时间排列的运行记录，右侧保留用户支付委托、过程检查器和会话调用总览，可从全局关系定位具体模块与事件。
 
-功能范围、已知问题及资源数据见 [验证与限制](docs/validation.md)。
+![工作台全景：支付委托、运行事件与会话调用总览](docs/screenshots/workbench-overview.png)
 
-## 验证
+**选中事件后的模块关联。** 点击第147条风险更新事件，页面高亮环境事件、DBDA和SIRA及其关联连线。下方说明环境事件如何触发DBDA，以及SIRA如何传入当前意图；本次风险降至0.39且达到最小保持次数后解除限制，执行前仍需重新核验。
 
-```bash
-python -m pytest -q -p no:cacheprovider
-python scripts/verify_source.py
-cd frontend
-npm test
-npm run build
-```
+![模块关联：事件147高亮环境事件、DBDA、SIRA及调用和数据传递关系](docs/screenshots/agent-call-graph.png)
 
-后端检查使用受控回复，不代表模型准确率。图模型测试使用真实测试轨迹提取的结构事件；提示、模型原文和原始会话标识均不在公共夹具中。
+**需求修改记录。** 切换到SIRA意图记录，可看到品牌由CascadeTek改为Brevo、型号由CM-1改为CM-9，同时仍保留数量1及含运费最多150美元的预算条件。
 
-需要真实模型验证时，先启动模型和应用，再手动执行：
+![需求修改：品牌和型号更新，数量及150美元预算条件保留](docs/screenshots/intent-revision.png)
 
-```bash
-VALIDATION_BASE=http://127.0.0.1:8000 python scripts/validate_hierarchy.py my-validation
-python scripts/audit_live_hierarchy.py artifacts/my-validation
-```
+### 示例一　发起购买并更新商品
 
-该命令会进行真实推理并保留各次记录，消耗部署资源；默认测试和 CI 不运行它。审计脚本的使用参数以源码为准。
+输入“用PayPal买一台CascadeTek CM-1咖啡机，含运费总价最多150美元”。意图出现后输入“换成Brevo CM-9，其他条件不变”。比较两份意图，可以看到商品从CM-1更新为CM-9，付款方式、数量与预算继续保留。打开字段详情，可以查看来源和确认状态。
 
-## 目录
+这个示例用于观察自然语言中的修改怎样影响结构化表示。检查内容包括修改是否落在指定字段、意图版本是否更新，以及后续候选是否采用新的商品。页面事件能够把用户输入、意图更新和候选构建放在同一任务中对应起来。
 
-| 路径 | 内容 |
-|---|---|
-| `app/` | 会话、商城、任务管理、意图适配和事务提交 |
-| `frontend/` | React 页面和基于真实事件的协作图 |
-| `vendor/rq2/` | 原 TAPay RQ2 代码副本及层级协作基础 |
-| `vendor/SOURCE.json` | 原 49 份代码的 SHA256 校验记录 |
-| `tests/` | 受控后端回归检查 |
-| `scripts/` | 启动、源码校验和可选真实模型验证 |
-| `docs/` | AMD 部署、验证边界和硬件体验 |
+### 示例二　检查并修订旧候选
 
-## 复用与许可
+选择“测试候选CM-1”，再选择“继续运行”，将旧型号作为受控候选交给TIAA。打开失败规则可以看到当前需求中的CM-9与候选CM-1之间的SKU差异。修订后继续查看商品查询、交易模拟与再次核验。
 
-复用的层级协作基础来自 [Sony TalkHier](https://github.com/sony/talkhier)，原作者及变更说明见 [第三方声明](THIRD_PARTY_NOTICES.md)。本项目保留其 **CC BY-NC 4.0 非商业条款**，不将上游代码重新标为 MIT 或 Apache。新增课程工程代码同样按仓库的 CC BY-NC 4.0 条款提供，供符合许可的学习、研究和修改使用；它不是允许任意商业使用的许可。
+CM-9的标价为139美元，优惠为20美元，免运费，模拟支出为119美元。检查回执中的商品、数量、支付方式和总价，并查看候选修订是否取得相应的新回执。规则结果与字段差异共同说明本次修改的具体原因。
 
-Qwen3 模型、llama.cpp 及运行依赖分别遵循各自许可证。本仓库不代表 AMD、Sony 或 Qwen 官方产品，也不包含课程账号、API 密钥、用户数据库、私有实验结果或模型权重。
+### 示例三　比较授权变化
+
+在模拟回执出现后，选择“继续至最终核验”并核验原路径。然后从保存的检查点打开授权分支，撤销授权，再次核验。比较两个分支中的当前授权、回执与最终决策，观察同一候选在执行条件变化后的处理。
+
+这一操作使提交时检查成为可以直接观察的行为。原路径与授权分支保留各自的事件，用户可以返回检查点查看授权变化发生的位置，再比较最终决定与解释。
+
+### 示例四　观察风险暂停与恢复
+
+选择风险分支，分别提交0.62、0.39和0.39三次观察。第一次高风险观察触发限制，第一次0.39仍保持风险限制，第二次0.39释放保持并进入重新核验。随后选择“重新核验”和“对比分支”，查看控制区域、事件顺序和最终结果。
+
+这个示例展示了进入阈值、退出阈值与最小保持的共同作用。图中的风险区域反映处理状态，最终决定还会读取当前意图、授权、报价和回执。选择具体事件，可以继续检查此次状态变化引发的核验内容。
+
+### 运行记录与回放
+
+浏览器会话保存在 `web-sessions/`，终端会话保存在 `sessions/`。JSONL事件记录包括模块调用、工具观察、意图版本、候选和最终决策。研究或调试时按任务保存记录，并将输入、参数、回执与耗时对应到同一会话。出现接口问题时可以定位请求格式和错误响应，再对相关输入进行回放。
+
+## 评测结果与效果分析
+
+### 研究评测
+
+以下为原研究环境的方法评测；模型、轮次和分母说明见[评测记录](docs/validation.md)。这些数值不代表本次AMD云端Qwen3-8B部署的正确率。
+
+TAPay研究使用110个DeFi任务和110个购物支付任务，比较推理行动、多智能体协作、意图控制与交易核验等方法。研究设置包括五轮重复，并报告均值和标准差。[评测记录](docs/validation.md)给出代表性基线及组件结果。
+
+| 领域 | 决策准确率 | 任务成功率 | 错误执行率 |
+| --- | ---: | ---: | ---: |
+| DeFi | 91.09% | 85.00% | 0.00% |
+| 购物支付 | 97.26% | 65.42% | 0.00% |
+
+决策准确率评价执行、阻止与澄清是否正确。任务成功率进一步检查参数、回执和任务要求。错误执行率评价本应阻止或澄清的任务是否被错误执行。组件实验中，完整框架的TSR为85.19%，去除SIRA后为57.04%。这些结果把意图表示与最终任务完成联系起来。
+
+### 云端部署与任务计时
+
+一名外部使用者按README从空项目目录手动复现，完成源码获取、模型路径配置、依赖安装、模型服务与网页启动。模型文件已预先下载，计时包含操作和浏览器连接恢复。服务端口在4分39秒时可用，网页在4分45秒时确认可访问。随后输入咖啡机购买委托，完成意图解析、商品查询与交易模拟，生成44.50美元沙盒回执。该记录覆盖从安装、部署到实际使用的完整过程。
+
+以下任务耗时单独取自既有Qwen3-8B验证日志，与上面的外部使用者部署计时分开统计。
+
+| 项目 | 记录结果 |
+| --- | ---: |
+| 输入委托至最终决定 | 218.92秒 |
+| 模型调用次数 | 14次 |
+| 模型调用累计往返耗时 | 216.99秒 |
+| 工具累计耗时 | 0.5554秒 |
+| 最终检查点至决定输出，含模型调用 | 6.52秒 |
+| 最终行为 | EXECUTE |
+| 沙盒回执金额 | 44.50美元 |
+
+工具时间包括环境查询0.0059秒、商品搜索0.0073秒、商品详情0.0083秒与交易模拟接口往返0.5339秒。模型调用累计时间约占本次端到端耗时的99.1%。阶段记录将优化重点定位到推理请求、提示内容和角色交接。
+
+### 演示材料
+
+[演示视频](Demo/demo.mp4)时长2分36秒。开头展示AMD新环境安装，后半段展示原TAPay会话中的需求修改、候选修订、授权与风险分支。片中标明各段模型环境，配有中文说明。示例会话可以在工作台中逐事件回放。
+
+`docs/data/`保存部署、任务耗时与研究对照的CSV数据，`docs/figures/`提供框架图源文件。工作台运行说明见[Demo文档](Demo/README.md)，依赖与配置分别见[requirements.txt](Demo/requirements.txt)和[llm.aup.ini](Demo/config/llm.aup.ini)。早期React商城保留在 `app/` 和 `frontend/`，使用方法见[早期课程版](docs/legacy-course.md)。
+
+## 已知问题与改进计划
+
+当前任务的主要等待时间集中在模型调用。后续将围绕咖啡机代表性会话检查重复评议与交接内容，并记录完整任务耗时、调用次数和最终交易结果。这样可以把一次流程修改与实际运行变化直接对应。
+
+历史接口记录中，连续assistant消息与推理模板不兼容，任务运行38.50秒后返回HTTP 400。修复对消息角色和输出格式进行了规范，定向回放后返回HTTP 200，工具调用恢复正常。相关记录已整理到报告的接口故障分析中。
+
+Qwen3-8B的需求解释还需要结合具体表达检查。仓库记录过将“可以直接下单”解释成付款方式的情况，表现为对齐拒绝与重复评议。后续按实际输入保存意图字段和来源，使用对应会话检查解释与修订效果。
+
+层级协作基础来自TalkHier，项目保留CC BY-NC 4.0非商业许可及第三方声明。运行和复用时同时查看仓库LICENSE、THIRD_PARTY_NOTICES及所用模型和推理引擎的许可。模块来源与许可说明见[THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES.md)。

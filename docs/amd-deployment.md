@@ -1,43 +1,80 @@
-# AMD AUP Learning Cloud 部署
+# AMD AUP部署说明
 
-课程验证环境为 AMD Ryzen AI MAX+ PRO 395、Radeon 8060S（gfx1151）和 64GB 统一内存。使用 ROCm/HIP 编译 llama.cpp，并运行官方 Qwen3-8B Q4_K_M GGUF 模型。模型没有在本项目中训练或微调。
+本指南部署 `Demo/` 中的TAPay支付工作台。课程环境使用AMD AUP Learning Cloud的VSCode Server GPU，显卡为Radeon 8060S，GPU目标为gfx1151。模型采用Qwen3-8B Q4_K_M，推理后端为llama.cpp与ROCm HIP。
 
-## 准备模型服务
+## 运行配置
 
-在 AUP 平台选择 GPU Code Server，源码和模型保存在 `/home/jovyan` 持久目录。平台操作见 [官方说明](https://amdresearch.github.io/aup-learning-cloud/user-guide/code-server-guide.html)。
+| 项目 | 配置 |
+| --- | --- |
+| Python | 3.11 |
+| 模型 | Qwen3-8B Q4_K_M，thinking关闭 |
+| llama.cpp | `2cbca389f515df455412dafa07e2b1359cc72a6d` |
+| 服务上下文 | 65536 |
+| 模型槽位 | 2 |
+| 模型接口 | `http://127.0.0.1:8081/v1` |
+| 网页端口 | 8769 |
+| 接口设置 | 温度0，请求超时180秒，重试2次 |
 
-```bash
-mkdir -p /home/jovyan/tapay-runtime/models
-cd /home/jovyan/tapay-runtime
-git clone https://github.com/ggml-org/llama.cpp.git
-cd llama.cpp
-git checkout 0ac1a7fd35c127a18c0cbc6c57d12e256a6a385b
-cmake -S . -B build -DGGML_HIP=ON \
-  -DAMDGPU_TARGETS=gfx1151 -DCMAKE_HIP_ARCHITECTURES=gfx1151 \
-  -DLLAMA_CURL=ON -DCMAKE_BUILD_TYPE=Release
-cmake --build build -j 4 --target llama-server
-```
+准备Qwen3-8B Q4_K_M的GGUF模型文件，模型来源见[官方模型页面](https://huggingface.co/Qwen/Qwen3-8B-GGUF)。AUP基础镜像提供Git、uv与ROCm。平台使用方法见[AUP Code Server说明](https://amdresearch.github.io/aup-learning-cloud/user-guide/code-server-guide.html)。
 
-该提交对应课程已运行版本。其他 GPU 应使用实际架构目标，不能照抄 gfx1151。构建前确认平台的 ROCm/HIP 编译工具链可用。
+## 安装并启动
 
-从 [官方 Qwen3-8B-GGUF](https://huggingface.co/Qwen/Qwen3-8B-GGUF) 获取 `Qwen3-8B-Q4_K_M.gguf`，放入 `/home/jovyan/tapay-runtime/models/`。本仓库不代为下载或分发权重。
-
-## 启动应用
-
-在 `/home/jovyan/ROCm-TAPay` 完成 README 的 Python 依赖与前端构建步骤，然后运行：
+从空项目目录克隆仓库。将模型路径替换为当前环境中的实际位置。
 
 ```bash
-bash scripts/start-cloud.sh
+git clone --depth 1 https://github.com/iFinTech4X/ROCm-TAPay.git
+cd ROCm-TAPay/Demo
+export TAPAY_MODEL_FILE="/path/to/Qwen3-8B-Q4_K_M.gguf"
+bash install-aup.sh
 ```
 
-启动脚本使用共享常驻模型服务：上下文 32768、单模型槽、关闭 thinking、启用 Jinja 工具模板。应用每次任务独立 worker，队列顺序消费。它不会为了每个角色重新加载模型。
+安装器校验 `aup/llama-gfx1151.tar.gz`，解压HIP引擎，建立项目内的Python环境并安装依赖，随后启动模型和网页服务。该引擎面向gfx1151与libhipblas.so.3。
 
-可通过 `TAPAY_RUNTIME_DIR`、`TAPAY_LLAMA_SERVER`、`TAPAY_MODEL_FILE` 覆盖默认文件路径。模型端口固定 8081，应用端口 8000；已有端口服务不会被脚本杀掉或覆盖。
+终端打印访问路径后，在AUP已登录页面打开对应的 `proxy/8769/` 地址，保留末尾斜杠。输入咖啡机购买委托，可以查看意图解析、商品查询、交易模拟及最终决定。
 
-通过平台认证代理访问 `/user/你的平台账号/proxy/8000/`，不要提交真实凭据到代码仓库。默认只监听本机地址，应用不自带完整的多用户身份系统。
+## 从源码构建
 
-## 停止和恢复
+在新的项目副本中使用相同的模型路径，运行以下命令。
 
-实例到期会退出服务进程；重要文件应保存在平台持久目录，并自行备份。恢复实例后重新执行启动脚本。浏览器 SSE 断线可按事件编号续读；后端进程重启会把未完成任务标记为中断，保留历史记录，尚不支持任意模型步骤断点续跑。
+```bash
+bash install-aup.sh --from-source
+```
 
-平台配额、空闲硬件和服务实际在线状态需在每次演示前检查。脚本不自动开启新实例或延长配额。
+脚本取得上表中的llama.cpp版本，用HIP和gfx1151编译 `llama-server`，配置Python依赖，并冷启动模型与网页。此方式使用 `.aup-cold/` 保存编译目录。切换GPU平台时，在构建设置中使用相应的GPU架构。
+
+## 使用已有环境
+
+已准备推理引擎时，可以单独安装Python依赖并运行启动器。
+
+```bash
+uv venv --python 3.11 .venv
+uv pip install --python .venv/bin/python -r requirements.txt
+export TAPAY_MODEL_FILE="/path/to/Qwen3-8B-Q4_K_M.gguf"
+export TAPAY_LLAMA_SERVER="/path/to/llama-server"
+export LD_LIBRARY_PATH="$(dirname "$TAPAY_LLAMA_SERVER"):${LD_LIBRARY_PATH:-/opt/rocm/lib}"
+bash start-aup.sh
+```
+
+启动器默认从 `/home/jovyan/tapay-runtime/` 读取引擎和模型。`TAPAY_MODEL_FILE`、`TAPAY_LLAMA_SERVER` 和 `TAPAY_PYTHON` 分别指定模型、引擎和Python解释器。设置 `TAPAY_RUNTIME_DIR` 可以改变默认运行目录。
+
+当前启动参数如下，完整命令由 `start-aup.sh` 管理。
+
+```text
+--host 127.0.0.1 --port 8081 --alias Qwen3-8B
+-ngl 99 -c 65536 -np 2 --jinja --reasoning off
+--chat-template-kwargs '{"enable_thinking":false}'
+```
+
+模型服务就绪后，启动器检查模型标识并运行 `web_server.py --aup --config config/llm.aup.ini`。浏览器会话写入 `web-sessions/`，模型启动输出保存在 `logs/llama.log`。
+
+## 回放与停止
+
+在网页地址后添加 `?trace=coffee-order` 可以查看示例会话。实时任务的事件保存在会话目录，页面支持按事件查看角色、工具和核验结果。
+
+在启动终端按 `Ctrl+C` 停止网页服务；本脚本启动的模型进程随脚本退出清理，启动前已有的模型服务不会被清理。恢复云端实例或新开终端后，进入已安装的Demo目录，重新设置TAPAY_MODEL_FILE，再运行 `bash install-aup.sh`，由安装器恢复项目引擎路径和动态库路径后启动；不要对已有目录重复使用 `--from-source`。通过同一代理路径打开工作台。需要保留的会话与模型文件放在平台持久目录。
+
+## 部署记录
+
+一名外部使用者按README从空项目目录手动完成安装、部署和使用验证，模型文件预先下载。服务端口在4分39秒时可用，网页在4分45秒时确认可访问。安装完成后输入咖啡机购买委托，取得44.50美元沙盒回执。完整操作与任务阶段耗时见[评测记录](validation.md)。
+
+早期React商城的安装和8000端口入口见[早期课程版](legacy-course.md)。

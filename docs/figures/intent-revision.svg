@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="960" viewBox="0 0 1440 960">
+<rect width="1440" height="960" fill="white"/>
+<rect x="0" y="0" width="1440" height="960" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+<text x="513.00" y="67.24" font-family="Noto Sans CJK SC" font-size="46" font-weight="700" fill="#203549">意图更新与候选修订</text>
+<text x="158.55" y="157.08" font-family="Noto Sans CJK SC" font-size="32" font-weight="700" fill="#203549">（a）当前意图的选择性更新</text>
+<text x="877.70" y="157.08" font-family="Noto Sans CJK SC" font-size="32" font-weight="700" fill="#203549">（b）候选交易的核验与修订</text>
+<polyline points="720,188 720,906" fill="none" stroke="#d2dce3" stroke-width="2"/>
+<rect x="65" y="209" width="590" height="207" fill="#f4f7f9" stroke="#9eb2c2" stroke-width="2"/>
+<text x="296.00" y="262.08" font-family="Noto Sans CJK SC" font-size="32" font-weight="700" fill="#203549">原始要求</text>
+<text x="239.77" y="315.26" font-family="Noto Sans CJK SC" font-size="29" font-weight="400" fill="#203549">Brevo CM-9，一台</text>
+<text x="147.36" y="359.26" font-family="Noto Sans CJK SC" font-size="29" font-weight="400" fill="#203549">预算不超过140美元，使用信用卡</text>
+<rect x="785" y="209" width="590" height="207" fill="#faf3e8" stroke="#ad9169" stroke-width="2"/>
+<text x="904.00" y="262.08" font-family="Noto Sans CJK SC" font-size="32" font-weight="700" fill="#203549">旧候选与当前要求不一致</text>
+<text x="964.00" y="315.26" font-family="Noto Sans CJK SC" font-size="29" font-weight="400" fill="#203549">旧候选使用信用卡</text>
+<text x="891.50" y="359.26" font-family="Noto Sans CJK SC" font-size="29" font-weight="400" fill="#203549">模拟成功，支付方式需要修订</text>
+<polyline points="360,416 360,486" fill="none" stroke="#657d91" stroke-width="2"/>
+<polygon points="360.00,486.00 366.00,474.00 354.00,474.00" fill="#657d91"/>
+<rect x="115" y="486" width="490" height="90" fill="#edf4fa" stroke="#366383" stroke-width="2"/>
+<text x="174.00" y="539.14" font-family="Noto Sans CJK SC" font-size="31" font-weight="700" fill="#366383">改用借记卡，其余要求不变</text>
+<polyline points="360,576 360,646" fill="none" stroke="#657d91" stroke-width="2"/>
+<polygon points="360.00,646.00 366.00,634.00 354.00,634.00" fill="#657d91"/>
+<polyline points="1080,416 1080,486" fill="none" stroke="#657d91" stroke-width="2"/>
+<polygon points="1080.00,486.00 1086.00,474.00 1074.00,474.00" fill="#657d91"/>
+<rect x="835" y="486" width="490" height="90" fill="#edf6f2" stroke="#37776b" stroke-width="2"/>
+<text x="921.37" y="539.14" font-family="Noto Sans CJK SC" font-size="31" font-weight="700" fill="#37776b">TIAA定位支付方式差异</text>
+<polyline points="1080,576 1080,646" fill="none" stroke="#657d91" stroke-width="2"/>
+<polygon points="1080.00,646.00 1086.00,634.00 1074.00,634.00" fill="#657d91"/>
+<rect x="65" y="646" width="590" height="230" fill="#edf4fa" stroke="#366383" stroke-width="2"/>
+<text x="264.00" y="699.08" font-family="Noto Sans CJK SC" font-size="32" font-weight="700" fill="#203549">更新后的意图</text>
+<text x="229.50" y="752.26" font-family="Noto Sans CJK SC" font-size="29" font-weight="400" fill="#203549">支付方式改为借记卡</text>
+<text x="215.00" y="796.26" font-family="Noto Sans CJK SC" font-size="29" font-weight="400" fill="#203549">商品、数量和预算保持</text>
+<text x="215.00" y="840.26" font-family="Noto Sans CJK SC" font-size="29" font-weight="400" fill="#203549">保存修改来源与新版本</text>
+<rect x="785" y="646" width="590" height="230" fill="#edf6f2" stroke="#37776b" stroke-width="2"/>
+<text x="984.00" y="699.08" font-family="Noto Sans CJK SC" font-size="32" font-weight="700" fill="#203549">修订后的候选</text>
+<text x="935.00" y="752.26" font-family="Noto Sans CJK SC" font-size="29" font-weight="400" fill="#203549">改用借记卡并重新模拟</text>
+<text x="920.50" y="796.26" font-family="Noto Sans CJK SC" font-size="29" font-weight="400" fill="#203549">取得匹配回执后再次核验</text>
+<text x="925.36" y="840.26" font-family="Noto Sans CJK SC" font-size="29" font-weight="400" fill="#203549">支出119美元，符合预算</text>
+</svg>

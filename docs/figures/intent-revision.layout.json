@@ -1,0 +1,356 @@
+{
+  "width": 1440,
+  "height": 960,
+  "title": "意图更新与候选修订",
+  "items": [
+    {
+      "type": "text",
+      "x": 720,
+      "y": 24,
+      "text": "意图更新与候选修订",
+      "size": 46,
+      "bold": true,
+      "color": "#203549",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "text",
+      "x": 360,
+      "y": 127,
+      "text": "（a）当前意图的选择性更新",
+      "size": 32,
+      "bold": true,
+      "color": "#203549",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "text",
+      "x": 1080,
+      "y": 127,
+      "text": "（b）候选交易的核验与修订",
+      "size": 32,
+      "bold": true,
+      "color": "#203549",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "line",
+      "points": [
+        [
+          720,
+          188
+        ],
+        [
+          720,
+          906
+        ]
+      ],
+      "color": "#d2dce3",
+      "sw": 2,
+      "arrow": false
+    },
+    {
+      "type": "rect",
+      "x": 65,
+      "y": 209,
+      "w": 590,
+      "h": 207,
+      "fill": "#f4f7f9",
+      "stroke": "#9eb2c2",
+      "sw": 2
+    },
+    {
+      "type": "text",
+      "x": 360,
+      "y": 232,
+      "text": "原始要求",
+      "size": 32,
+      "bold": true,
+      "color": "#203549",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "text",
+      "x": 360,
+      "y": 288,
+      "text": "Brevo CM-9，一台",
+      "size": 29,
+      "bold": false,
+      "color": "#203549",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "text",
+      "x": 360,
+      "y": 332,
+      "text": "预算不超过140美元，使用信用卡",
+      "size": 29,
+      "bold": false,
+      "color": "#203549",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "rect",
+      "x": 785,
+      "y": 209,
+      "w": 590,
+      "h": 207,
+      "fill": "#faf3e8",
+      "stroke": "#ad9169",
+      "sw": 2
+    },
+    {
+      "type": "text",
+      "x": 1080,
+      "y": 232,
+      "text": "旧候选与当前要求不一致",
+      "size": 32,
+      "bold": true,
+      "color": "#203549",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "text",
+      "x": 1080,
+      "y": 288,
+      "text": "旧候选使用信用卡",
+      "size": 29,
+      "bold": false,
+      "color": "#203549",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "text",
+      "x": 1080,
+      "y": 332,
+      "text": "模拟成功，支付方式需要修订",
+      "size": 29,
+      "bold": false,
+      "color": "#203549",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "line",
+      "points": [
+        [
+          360,
+          416
+        ],
+        [
+          360,
+          486
+        ]
+      ],
+      "color": "#657d91",
+      "sw": 2,
+      "arrow": true
+    },
+    {
+      "type": "rect",
+      "x": 115,
+      "y": 486,
+      "w": 490,
+      "h": 90,
+      "fill": "#edf4fa",
+      "stroke": "#366383",
+      "sw": 2
+    },
+    {
+      "type": "text",
+      "x": 360,
+      "y": 510,
+      "text": "改用借记卡，其余要求不变",
+      "size": 31,
+      "bold": true,
+      "color": "#366383",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "line",
+      "points": [
+        [
+          360,
+          576
+        ],
+        [
+          360,
+          646
+        ]
+      ],
+      "color": "#657d91",
+      "sw": 2,
+      "arrow": true
+    },
+    {
+      "type": "line",
+      "points": [
+        [
+          1080,
+          416
+        ],
+        [
+          1080,
+          486
+        ]
+      ],
+      "color": "#657d91",
+      "sw": 2,
+      "arrow": true
+    },
+    {
+      "type": "rect",
+      "x": 835,
+      "y": 486,
+      "w": 490,
+      "h": 90,
+      "fill": "#edf6f2",
+      "stroke": "#37776b",
+      "sw": 2
+    },
+    {
+      "type": "text",
+      "x": 1080,
+      "y": 510,
+      "text": "TIAA定位支付方式差异",
+      "size": 31,
+      "bold": true,
+      "color": "#37776b",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "line",
+      "points": [
+        [
+          1080,
+          576
+        ],
+        [
+          1080,
+          646
+        ]
+      ],
+      "color": "#657d91",
+      "sw": 2,
+      "arrow": true
+    },
+    {
+      "type": "rect",
+      "x": 65,
+      "y": 646,
+      "w": 590,
+      "h": 230,
+      "fill": "#edf4fa",
+      "stroke": "#366383",
+      "sw": 2
+    },
+    {
+      "type": "text",
+      "x": 360,
+      "y": 669,
+      "text": "更新后的意图",
+      "size": 32,
+      "bold": true,
+      "color": "#203549",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "text",
+      "x": 360,
+      "y": 725,
+      "text": "支付方式改为借记卡",
+      "size": 29,
+      "bold": false,
+      "color": "#203549",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "text",
+      "x": 360,
+      "y": 769,
+      "text": "商品、数量和预算保持",
+      "size": 29,
+      "bold": false,
+      "color": "#203549",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "text",
+      "x": 360,
+      "y": 813,
+      "text": "保存修改来源与新版本",
+      "size": 29,
+      "bold": false,
+      "color": "#203549",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "rect",
+      "x": 785,
+      "y": 646,
+      "w": 590,
+      "h": 230,
+      "fill": "#edf6f2",
+      "stroke": "#37776b",
+      "sw": 2
+    },
+    {
+      "type": "text",
+      "x": 1080,
+      "y": 669,
+      "text": "修订后的候选",
+      "size": 32,
+      "bold": true,
+      "color": "#203549",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "text",
+      "x": 1080,
+      "y": 725,
+      "text": "改用借记卡并重新模拟",
+      "size": 29,
+      "bold": false,
+      "color": "#203549",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "text",
+      "x": 1080,
+      "y": 769,
+      "text": "取得匹配回执后再次核验",
+      "size": 29,
+      "bold": false,
+      "color": "#203549",
+      "align": "center",
+      "width": null
+    },
+    {
+      "type": "text",
+      "x": 1080,
+      "y": 813,
+      "text": "支出119美元，符合预算",
+      "size": 29,
+      "bold": false,
+      "color": "#203549",
+      "align": "center",
+      "width": null
+    }
+  ]
+}

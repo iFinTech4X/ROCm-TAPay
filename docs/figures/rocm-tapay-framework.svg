@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="960" viewBox="0 0 1440 960">
+<rect width="1440" height="960" fill="white"/>
+<rect x="0" y="0" width="1440" height="960" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+<text x="457.96" y="67.24" font-family="Noto Sans CJK SC" font-size="46" font-weight="700" fill="#203549">ROCm-TAPay支付工作台</text>
+<rect x="40" y="108" width="940" height="820" fill="#ffffff" stroke="#c3cdd5" stroke-width="2"/>
+<rect x="60" y="130" width="900" height="100" fill="#f1f5f8" stroke="#9eb2c2" stroke-width="2"/>
+<text x="430.00" y="171.08" font-family="Noto Sans CJK SC" font-size="32" font-weight="700" fill="#203549">浏览器交互</text>
+<text x="321.00" y="210.38" font-family="Noto Sans CJK SC" font-size="27" font-weight="400" fill="#4c6376">购买委托、需求修改与事件查看</text>
+<rect x="60" y="266" width="900" height="100" fill="#f1f5f8" stroke="#9eb2c2" stroke-width="2"/>
+<text x="388.89" y="307.08" font-family="Noto Sans CJK SC" font-size="32" font-weight="700" fill="#203549">Python会话服务</text>
+<text x="294.00" y="346.38" font-family="Noto Sans CJK SC" font-size="27" font-weight="400" fill="#4c6376">输入接口、状态读取与会话工作进程</text>
+<rect x="60" y="402" width="900" height="100" fill="#f1f5f8" stroke="#9eb2c2" stroke-width="2"/>
+<text x="359.53" y="443.08" font-family="Noto Sans CJK SC" font-size="32" font-weight="700" fill="#203549">LangGraph协作团队</text>
+<text x="361.50" y="482.38" font-family="Noto Sans CJK SC" font-size="27" font-weight="400" fill="#4c6376">生成、评议、修订与监督</text>
+<polyline points="510,230 510,266" fill="none" stroke="#657d91" stroke-width="2"/>
+<polygon points="510.00,266.00 516.00,254.00 504.00,254.00" fill="#657d91"/>
+<polyline points="510,366 510,402" fill="none" stroke="#657d91" stroke-width="2"/>
+<polygon points="510.00,402.00 516.00,390.00 504.00,390.00" fill="#657d91"/>
+<rect x="60" y="568" width="280" height="180" fill="#edf4fa" stroke="#366383" stroke-width="2"/>
+<text x="102.00" y="606.32" font-family="Noto Sans CJK SC" font-size="28" font-weight="700" fill="#366383">结构化意图表达</text>
+<text x="170.50" y="644.44" font-family="Noto Sans CJK SC" font-size="26" font-weight="700" fill="#366383">SIRA</text>
+<text x="80.00" y="685.56" font-family="Noto Sans CJK SC" font-size="24" font-weight="400" fill="#203549">要求含义、强度与来源</text>
+<text x="92.00" y="719.56" font-family="Noto Sans CJK SC" font-size="24" font-weight="400" fill="#203549">当前意图与版本更新</text>
+<polyline points="200,502 200,568" fill="none" stroke="#657d91" stroke-width="2"/>
+<polygon points="200.00,568.00 206.00,556.00 194.00,556.00" fill="#657d91"/>
+<rect x="370" y="568" width="280" height="180" fill="#edf6f2" stroke="#37776b" stroke-width="2"/>
+<text x="426.00" y="606.32" font-family="Noto Sans CJK SC" font-size="28" font-weight="700" fill="#37776b">交易意图对齐</text>
+<text x="480.95" y="644.44" font-family="Noto Sans CJK SC" font-size="26" font-weight="700" fill="#37776b">TIAA</text>
+<text x="402.00" y="685.56" font-family="Noto Sans CJK SC" font-size="24" font-weight="400" fill="#203549">规则与独立语义检查</text>
+<text x="402.00" y="719.56" font-family="Noto Sans CJK SC" font-size="24" font-weight="400" fill="#203549">差异反馈与候选修订</text>
+<polyline points="510,502 510,568" fill="none" stroke="#657d91" stroke-width="2"/>
+<polygon points="510.00,568.00 516.00,556.00 504.00,556.00" fill="#657d91"/>
+<rect x="680" y="568" width="280" height="180" fill="#faf3e8" stroke="#957344" stroke-width="2"/>
+<text x="736.00" y="606.32" font-family="Noto Sans CJK SC" font-size="28" font-weight="700" fill="#957344">动态边界决策</text>
+<text x="784.41" y="644.44" font-family="Noto Sans CJK SC" font-size="26" font-weight="700" fill="#957344">DBDA</text>
+<text x="736.00" y="685.56" font-family="Noto Sans CJK SC" font-size="24" font-weight="400" fill="#203549">迟滞与最小保持</text>
+<text x="712.00" y="719.56" font-family="Noto Sans CJK SC" font-size="24" font-weight="400" fill="#203549">提交时执行资格核验</text>
+<polyline points="820,502 820,568" fill="none" stroke="#657d91" stroke-width="2"/>
+<polygon points="820.00,568.00 826.00,556.00 814.00,556.00" fill="#657d91"/>
+<rect x="60" y="798" width="435" height="106" fill="#f7f9fa" stroke="#9eb2c2" stroke-width="2"/>
+<text x="151.50" y="836.32" font-family="Noto Sans CJK SC" font-size="28" font-weight="700" fill="#203549">支付环境与交易工具</text>
+<text x="121.50" y="882.56" font-family="Noto Sans CJK SC" font-size="24" font-weight="400" fill="#203549">商品、授权、报价与模拟回执</text>
+<rect x="525" y="798" width="435" height="106" fill="#f7f9fa" stroke="#9eb2c2" stroke-width="2"/>
+<text x="644.50" y="836.32" font-family="Noto Sans CJK SC" font-size="28" font-weight="700" fill="#203549">会话记录与回放</text>
+<text x="586.50" y="882.56" font-family="Noto Sans CJK SC" font-size="24" font-weight="400" fill="#203549">意图、候选、回执与事件日志</text>
+<polyline points="340,658 370,658" fill="none" stroke="#657d91" stroke-width="2"/>
+<polygon points="370.00,658.00 358.00,652.00 358.00,664.00" fill="#657d91"/>
+<polyline points="650,658 680,658" fill="none" stroke="#657d91" stroke-width="2"/>
+<polygon points="680.00,658.00 668.00,652.00 668.00,664.00" fill="#657d91"/>
+<polyline points="200,748 200,772" fill="none" stroke="#657d91" stroke-width="2"/>
+<polyline points="510,748 510,772" fill="none" stroke="#657d91" stroke-width="2"/>
+<polyline points="820,748 820,772" fill="none" stroke="#657d91" stroke-width="2"/>
+<polyline points="200,772 820,772" fill="none" stroke="#657d91" stroke-width="2"/>
+<polyline points="277.5,772 277.5,798" fill="none" stroke="#657d91" stroke-width="2"/>
+<polygon points="277.50,798.00 283.50,786.00 271.50,786.00" fill="#657d91"/>
+<polyline points="742.5,772 742.5,798" fill="none" stroke="#657d91" stroke-width="2"/>
+<polygon points="742.50,798.00 748.50,786.00 736.50,786.00" fill="#657d91"/>
+<rect x="1100" y="108" width="300" height="820" fill="#f3f8f6" stroke="#9fbeb4" stroke-width="2"/>
+<rect x="1100" y="108" width="300" height="82" fill="#e8f2ed" stroke="#9fbeb4" stroke-width="2"/>
+<text x="1154.00" y="163.08" font-family="Noto Sans CJK SC" font-size="32" font-weight="700" fill="#37695e">本地模型服务</text>
+<rect x="1120" y="234" width="260" height="172" fill="#ffffff" stroke="#9eb8ae" stroke-width="1.6"/>
+<text x="1198.00" y="271.44" font-family="Noto Sans CJK SC" font-size="26" font-weight="700" fill="#37695e">推理模型</text>
+<text x="1175.34" y="325.14" font-family="Noto Sans CJK SC" font-size="31" font-weight="400" fill="#203549">Qwen3-8B</text>
+<text x="1201.59" y="369.50" font-family="Noto Sans CJK SC" font-size="25" font-weight="400" fill="#203549">Q4_K_M</text>
+<rect x="1120" y="468" width="260" height="172" fill="#ffffff" stroke="#9eb8ae" stroke-width="1.6"/>
+<text x="1198.00" y="505.44" font-family="Noto Sans CJK SC" font-size="26" font-weight="700" fill="#37695e">推理引擎</text>
+<text x="1178.16" y="559.14" font-family="Noto Sans CJK SC" font-size="31" font-weight="400" fill="#203549">llama.cpp</text>
+<text x="1157.16" y="603.50" font-family="Noto Sans CJK SC" font-size="25" font-weight="400" fill="#203549">OpenAI兼容接口</text>
+<rect x="1120" y="702" width="260" height="172" fill="#ffffff" stroke="#9eb8ae" stroke-width="1.6"/>
+<text x="1198.00" y="739.44" font-family="Noto Sans CJK SC" font-size="26" font-weight="700" fill="#37695e">计算后端</text>
+<text x="1175.31" y="793.14" font-family="Noto Sans CJK SC" font-size="31" font-weight="400" fill="#203549">ROCm HIP</text>
+<text x="1167.20" y="837.50" font-family="Noto Sans CJK SC" font-size="25" font-weight="400" fill="#203549">Radeon 8060S</text>
+<polyline points="1250,406 1250,468" fill="none" stroke="#568478" stroke-width="2"/>
+<polygon points="1250.00,468.00 1256.00,456.00 1244.00,456.00" fill="#568478"/>
+<polyline points="1250,640 1250,702" fill="none" stroke="#568478" stroke-width="2"/>
+<polygon points="1250.00,702.00 1256.00,690.00 1244.00,690.00" fill="#568478"/>
+<polyline points="960,452 1100,452" fill="none" stroke="#657d91" stroke-width="2"/>
+<polygon points="1100.00,452.00 1088.00,446.00 1088.00,458.00" fill="#657d91"/>
+<text x="996.00" y="430.68" font-family="Noto Sans CJK SC" font-size="22" font-weight="400" fill="#203549">模型调用</text>
+</svg>
