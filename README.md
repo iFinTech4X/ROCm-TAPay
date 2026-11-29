@@ -1,12 +1,12 @@
-# ROCm AgentShop
+# ROCm-TAPay
 
 ## 在 AMD AUP 上启动 TAPay 支付工作台
 
 新版工作台位于 `Demo/`，移植自 MAS-Fintech/TAPay。选择 AUP 的 **VSCode Server GPU**，在终端进入空目录。以下命令从公开仓库取得应用及适配 Radeon 8060S（gfx1151）的 HIP 引擎。将模型路径换为自己预先下载的 Qwen3-8B Q4_K_M 文件。
 
 ```bash
-git clone --depth 1 https://github.com/iFinTech4X/ROCm-AgentShop.git
-cd ROCm-AgentShop/Demo
+git clone --depth 1 https://github.com/iFinTech4X/ROCm-TAPay.git
+cd ROCm-TAPay/Demo
 export TAPAY_MODEL_FILE="/path/to/Qwen3-8B-Q4_K_M.gguf"
 bash install-aup.sh
 ```
@@ -19,7 +19,7 @@ bash install-aup.sh
 
 **基于 TAPay 的中文购物智能体教学 Demo，在 AMD ROCm 环境部署 Qwen3 本地推理。**
 
-ROCm-AgentShop connects natural-language shopping requests to a verifiable sandbox workflow. It uses a local language model for interpretation, planning and review, and deterministic application code for state, authorization checks and order transactions.
+ROCm-TAPay connects natural-language shopping requests to a verifiable sandbox workflow. It uses a local language model for interpretation, planning and review, and deterministic application code for state, authorization checks and order transactions.
 
 本项目来自 TAPay 的课程工程实践。用户说明需求后，系统查询商品、展示候选，核对当前意图和授权，并在自建商城生成沙盒订单。右侧协作图展示实际角色分派、嵌套调用和返回记录；没有运行的节点不会凭空出现。
 
@@ -64,8 +64,8 @@ flowchart TD
 需要 Python 3.11/3.12、Node.js 22.6 及以上，以及支持工具调用的模型服务。Node 版本要求用于直接运行 TypeScript 图模型测试。
 
 ```bash
-git clone https://github.com/iFinTech4X/ROCm-AgentShop.git
-cd ROCm-AgentShop
+git clone https://github.com/iFinTech4X/ROCm-TAPay.git
+cd ROCm-TAPay
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[test]'

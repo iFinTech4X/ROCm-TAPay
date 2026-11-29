@@ -5,6 +5,8 @@ Enter a shopping request, revise it while the team is working, and inspect how t
 [Watch installation and demo (MP4, 2 min 36 s, Chinese captions, no narration)](./demo.mp4)
 
 The opening is a real fresh GitHub installation on AMD AUP with Qwen3-8B.
+The terminal recording predates the repository rename to ROCm-TAPay and still
+shows its former name, ROCm-AgentShop. Use the current installation commands below.
 The transition explicitly introduces the supplied original TAPay run recorded
 in a different model environment. It is a walkthrough, not an AMD inference
 benchmark. Intermediate package-download waiting is omitted; live Demo waiting
@@ -104,8 +106,8 @@ you do not need to copy an installation archive into Jupyter before recording.
 Start in an empty project directory and run:
 
 ```bash
-git clone --depth 1 https://github.com/iFinTech4X/ROCm-AgentShop.git
-cd ROCm-AgentShop/Demo
+git clone --depth 1 https://github.com/iFinTech4X/ROCm-TAPay.git
+cd ROCm-TAPay/Demo
 export TAPAY_MODEL_FILE="/path/to/Qwen3-8B-Q4_K_M.gguf"
 bash install-aup.sh
 ```

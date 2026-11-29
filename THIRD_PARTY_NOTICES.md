@@ -16,7 +16,7 @@ Model weights are obtained separately.
 - License: Creative Commons Attribution-NonCommercial 4.0 International.
 - Full attribution, modification notice and license: [LICENSE-TalkHier.txt](LICENSE-TalkHier.txt).
 
-TAPay adapts this collaboration implementation with structured intent, transaction alignment, dynamic checks, execution controls and audit traces. ROCm-AgentShop adds the Chinese shopping sandbox, live conversation integration, persistence, worker isolation, user interface, call graph and AMD deployment instructions. The research source files retained under `vendor/rq2` are recorded in `vendor/SOURCE.json`; course adapters are under `app`.
+TAPay adapts this collaboration implementation with structured intent, transaction alignment, dynamic checks, execution controls and audit traces. ROCm-TAPay adds the Chinese shopping sandbox, live conversation integration, persistence, worker isolation, user interface, call graph and AMD deployment instructions. The research source files retained under `vendor/rq2` are recorded in `vendor/SOURCE.json`; course adapters are under `app`.
 
 The upstream noncommercial restrictions continue to apply to upstream and derived material. Public availability does not imply permission for commercial use or endorsement by the original authors.
 

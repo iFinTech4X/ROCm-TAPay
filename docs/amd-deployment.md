@@ -24,7 +24,7 @@ cmake --build build -j 4 --target llama-server
 
 ## 启动应用
 
-在 `/home/jovyan/ROCm-AgentShop` 完成 README 的 Python 依赖与前端构建步骤，然后运行：
+在 `/home/jovyan/ROCm-TAPay` 完成 README 的 Python 依赖与前端构建步骤，然后运行：
 
 ```bash
 bash scripts/start-cloud.sh
