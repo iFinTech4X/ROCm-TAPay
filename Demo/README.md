@@ -39,7 +39,7 @@ export TAPAY_MODEL_FILE="/path/to/Qwen3-8B-Q4_K_M.gguf"
 bash install-aup.sh
 ```
 
-The installer verifies the bundled HIP engine, prepares Python 3.11 and its dependencies, and starts the model and web services. Open the printed `proxy/8769/` path in the authenticated AUP browser. Source-build instructions and configuration details are in the [deployment guide](../docs/amd-deployment.md).
+The installer verifies the bundled precompiled HIP engine, prepares Python 3.11 and its dependencies, and starts the model and web services. Open the printed `proxy/8769/` path in the authenticated AUP browser. Source-build instructions and configuration details are in the [deployment guide](../docs/amd-deployment.md).
 
 ## Recorded session playback
 
@@ -89,6 +89,10 @@ The workbench opens at [localhost:8769](http://127.0.0.1:8769/). Use `--port 877
 | DBDA | Risk zones, minimum hold, current authorization and receipt validity |
 
 ## Evaluation results and troubleshooting
+
+Given the AMD Ryzen AI Max+ PRO 395 platform configuration and time-limited instance sessions, large-scale method evaluation used the cloud GPT-6-luna API with 290 concurrent tasks. The AMD Qwen3-8B deployment was used for interactive workbench and functional validation.
+
+The Qwen3-8B Q4_K_M model download took 11 min 21 s. A separate engine source-compilation measurement took 33 s. The default installer uses the bundled precompiled HIP engine. These preparation timings are separate from the installation record below, which used an already downloaded model and the precompiled engine.
 
 One external user manually reproduced the full installation, deployment, and usage process from an empty project directory by following the README. The service port was available at 4 min 39 s, and the page was accessible at 4 min 45 s. The user then entered a coffee purchase request and obtained a $44.50 sandbox receipt. Separately, an earlier Qwen3-8B task log records a complete purchase ending in `EXECUTE`, with 14 model calls and an end-to-end duration of 218.92 s. Full settings and measurements are in [Evaluation records](../docs/validation.md).
 
