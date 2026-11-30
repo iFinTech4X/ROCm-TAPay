@@ -172,4 +172,10 @@ TAPay研究使用110个DeFi任务和110个购物支付任务，比较推理行�
 
 `docs/data/`保存部署、任务耗时与研究对照的CSV数据，`docs/figures/`提供框架图源文件。工作台运行说明见[Demo文档](Demo/README.md)，依赖与配置分别见[requirements.txt](Demo/requirements.txt)和[llm.aup.ini](Demo/config/llm.aup.ini)。早期React商城保留在 `app/` 和 `frontend/`，使用方法见[早期课程版](docs/legacy-course.md)。
 
+## 已知问题与后续改进
+
+当前工作台使用咖啡机商城沙盒，商品与交易工具由本地环境提供。扩展到其他品类或支付服务时，需要补充商品接口、字段定义和对应的核验规则。
+
+Qwen3-8B在口语授权表达上仍可能混淆字段，例如把“可以直接下单”填入付款方式，进而引起重复评议。可在意图字段来源和事件记录中定位这类问题。后续将补充针对性的意图验证，并检查相同状态下的重复调用，缩短交互等待。
+
 层级协作基础来自TalkHier，项目保留CC BY-NC 4.0非商业许可及第三方声明。运行和复用时同时查看仓库LICENSE、THIRD_PARTY_NOTICES及所用模型和推理引擎的许可。模块来源与许可说明见[THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES.md)。

@@ -90,7 +90,7 @@ The workbench opens at [localhost:8769](http://127.0.0.1:8769/). Use `--port 877
 
 ## Evaluation results and troubleshooting
 
-One external user manually reproduced the full installation, deployment, and usage process from an empty project directory by following the README. The service port was available at 4 min 39 s, and the page was accessible at 4 min 45 s. A coffee purchase task returned `EXECUTE` with a $44.50 sandbox receipt. The task timing log contains 14 model calls and an end-to-end duration of 218.92 s. Full settings and measurements are in [Evaluation records](../docs/validation.md).
+One external user manually reproduced the full installation, deployment, and usage process from an empty project directory by following the README. The service port was available at 4 min 39 s, and the page was accessible at 4 min 45 s. The user then entered a coffee purchase request and obtained a $44.50 sandbox receipt. Separately, an earlier Qwen3-8B task log records a complete purchase ending in `EXECUTE`, with 14 model calls and an end-to-end duration of 218.92 s. Full settings and measurements are in [Evaluation records](../docs/validation.md).
 
 Model calls account for most of the recorded waiting time. Ambiguous payment wording can produce repeated review, so inspect the payment-method field and its source when a task pauses there. A historical HTTP 400 case was traced to consecutive assistant messages. Normalizing the message format restored HTTP 200 and tool output in a targeted replay.
 
