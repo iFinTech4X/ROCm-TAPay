@@ -20,8 +20,6 @@ ROCm-TAPay研究自然语言委托怎样进入正确的交易执行。用户的�
 
 ![ROCm-TAPay支付工作台系统结构](docs/figures/rocm-tapay-framework.svg)
 
-[框架图PPT](docs/figures/rocm-tapay-figures.pptx)提供可编辑的文字、模块和连线。图形同时提供SVG与EMF格式，便于在说明文档和演示材料中使用。
-
 ## 部署安装指南
 
 ### AMD云端环境
